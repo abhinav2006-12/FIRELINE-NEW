@@ -97,15 +97,15 @@ Measured from [outputs/evaluation_summary.json](outputs/evaluation_summary.json)
 - **Limitations**: Adaption targets text/LLM datasets, so it does not apply to the gridded spatial data (terrain, fuel, moisture); adapted briefings can drift from simulation facts, so rows are spot-checked; no before/after Adaption evaluation yet because the job has not finished.
 
 ## AI Chat (Optional)
-- **What it does**: adds an **Ask the Commander** tab (`src/chat.py`) to the Streamlit dashboard for concise Q&A grounded strictly in the selected simulation step's context (burned area, active cells, wind, unit positions/charges/targets, top 5 risk cells, Operational Briefing, and baseline vs. optimised summary). Includes 3 suggested question buttons, session chat history, and a visible source label (**Gemini** vs. **built-in answer**).
-- **Requirements**: Gemini mode needs `GEMINI_API_KEY`, the optional SDK (`pip install -r requirements-optional.txt`, which installs `google-genai`), and internet access. It defaults to model `gemini-3.8-flash` (overridable via `GEMINI_MODEL`).
+- **What it does**: adds a floating **AI Commander** button (`src/chat.py`, `@st.dialog` popup) available across all dashboard tabs for concise Q&A grounded strictly in the selected simulation step's context (burned area, active cells, wind, unit positions/charges/targets, top 5 risk cells, Operational Briefing, and baseline vs. optimised summary). Includes 3 suggested question buttons, session chat history, and a visible source label (**Gemini** vs. **built-in answer**).
+- **Requirements**: Gemini mode needs `GEMINI_API_KEY`, the optional SDK (`pip install -r requirements-optional.txt`, which installs `google-genai`), and internet access. It defaults to model `gemini-3.5-flash-lite` (overridable via `GEMINI_MODEL`).
 - **Offline fallback**: the core pipeline, tests, and dashboard work fully without `GEMINI_API_KEY`, `google-genai`, or internet — questions are answered by a rule-based offline fallback labeled **built-in answer**.
 - **How to set the key**:
   ```powershell
   $env:GEMINI_API_KEY = "<YOUR_GEMINI_API_KEY>"
   ```
   or add `GEMINI_API_KEY = "<YOUR_GEMINI_API_KEY>"` to `.streamlit/secrets.toml` (git-ignored).
-- **Separate from Adaption**: this optional Gemini chat tab is independent of the Adaption Labs dataset integration above and does **not** satisfy the Adaption requirement.
+- **Separate from Adaption**: this optional Gemini chat popup is independent of the Adaption Labs dataset integration above and does **not** satisfy the Adaption requirement.
 
 ## Assumptions
 - **Grid & time**: `64 × 64` cells, `100 m` cell size (`1 cell = 1 ha`), `10 min` per step, `max_steps = 90` (`15 hours`).
@@ -128,7 +128,7 @@ Measured from [outputs/evaluation_summary.json](outputs/evaluation_summary.json)
 ├── config.yaml                       # Single config for grid, fuel, spread, units, optimizer, model, evaluation
 ├── pyproject.toml
 ├── requirements.txt
-├── requirements-optional.txt         # Optional google-genai dependency for "Ask the Commander" chat tab
+├── requirements-optional.txt         # Optional google-genai dependency for "AI Commander" chat popup
 ├── SPEC.md
 ├── README.md
 ├── artifacts/
@@ -147,7 +147,7 @@ Measured from [outputs/evaluation_summary.json](outputs/evaluation_summary.json)
 │   ├── agents.py                     # Suppression units, BFS safe movement, suppression & cooldown logic
 │   ├── optimizer.py                  # no_intervention, baseline nearest, optimized front/flank + Hungarian
 │   ├── evaluate.py                   # 30-seed paired benchmark harness (CSV + JSON + mean ± std table)
-│   └── app.py                        # Cached Streamlit + Plotly dashboard with Operational Briefing panel
+│   └── app.py                        # Cached Streamlit + Plotly dashboard, briefing panel & floating AI Commander
 ├── outputs/
 │   ├── evaluation_runs.csv           # Per-seed raw metrics (90 rows = 30 seeds x 3 policies)
 │   └── evaluation_summary.json       # Aggregated mean ± std stats & paired significance tests
@@ -156,7 +156,7 @@ Measured from [outputs/evaluation_summary.json](outputs/evaluation_summary.json)
 │   ├── make_briefings.py             # Generates data/briefings.csv from real simulation logs (seeds 0-49)
 │   ├── adaption_step.py              # Adaption upload/adapt/poll/eval/download CLI (--resume-dataset-id)
 │   ├── briefing.py                   # Loads data/adapted/ via TF-IDF match with template_fallback
-│   └── chat.py                       # Optional Gemini / built-in fallback helper for "Ask the Commander" tab
+│   └── chat.py                       # Optional Gemini / built-in fallback helper for floating AI Commander popup
 └── tests/
     ├── test_fireline.py              # Physics, determinism, unit safety, Hungarian, feature & eval tests
     ├── test_adaption_and_briefing.py # Adaption validation/mocked REST & briefing fallback/matching tests

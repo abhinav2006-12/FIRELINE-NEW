@@ -20,8 +20,8 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-# Current primary Flash model from https://ai.google.dev/gemini-api/docs/models
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+# Fast, low-latency Flash-Lite model from https://ai.google.dev/gemini-api/docs/models
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_TIMEOUT_MS = 10_000  # 10 seconds
 
 SYSTEM_PROMPT = (

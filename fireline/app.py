@@ -347,6 +347,105 @@ def _load_saved_eval(config: Dict[str, Any]) -> Tuple[Optional[pd.DataFrame], Op
     return df, summary
 
 
+def _inject_fab_css() -> None:
+    """Style the AI Commander launcher button as a fixed bottom-right floating button."""
+    st.markdown(
+        """
+        <style>
+        div.st-key-commander_fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            width: auto !important;
+        }
+        div.st-key-commander_fab button {
+            border-radius: 999px !important;
+            padding: 0.65rem 1.25rem !important;
+            font-weight: 600 !important;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.42) !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+        }
+        div.st-key-commander_fab button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.55) !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+@st.dialog("Ask the Commander", width="large")
+def _render_commander_dialog(chat_context: str) -> None:
+    """Floating modal dialog for the optional Gemini / built-in fallback chat."""
+    st.caption(
+        "Simulation Q&A only — uses Gemini when `GEMINI_API_KEY` is configured and "
+        "`google-genai` is installed; otherwise uses the offline **built-in answer** fallback. "
+        "Separate from the Adaption integration."
+    )
+
+    if "commander_chat_history" not in st.session_state:
+        st.session_state["commander_chat_history"] = []
+
+    st.markdown("**Suggested questions**")
+    s_cols = st.columns(3)
+    queued_q: Optional[str] = None
+    for idx, (scol, sq) in enumerate(zip(s_cols, SUGGESTED_QUESTIONS)):
+        with scol:
+            if st.button(sq, key=f"commander_sugg_{idx}", width="stretch"):
+                queued_q = sq
+
+    with st.form("commander_chat_form", clear_on_submit=True):
+        user_q = st.text_input(
+            "Ask about the current simulation step:",
+            placeholder="e.g., What is the wind doing and where are the units?",
+        )
+        c_send, c_clear = st.columns([4, 1])
+        submitted = c_send.form_submit_button("Ask", width="stretch")
+        cleared = c_clear.form_submit_button("Clear", width="stretch")
+
+    if cleared:
+        st.session_state["commander_chat_history"] = []
+    elif queued_q or (submitted and user_q.strip()):
+        q_text = queued_q if queued_q else user_q.strip()
+        resp = commander_answer(q_text, chat_context)
+        st.session_state["commander_chat_history"].append(
+            {
+                "question": q_text,
+                "answer": resp.text,
+                "source": resp.source,
+                "model": resp.model,
+                "note": resp.note,
+            }
+        )
+
+    history_box = st.container(height=300)
+    with history_box:
+        if not st.session_state["commander_chat_history"]:
+            st.info(
+                "Click a suggested question or ask about burned area, wind, units, risk cells, or benchmark results."
+            )
+        else:
+            for item in reversed(st.session_state["commander_chat_history"]):
+                st.markdown(f"**You:** {item['question']}")
+                src_label = (
+                    f"Gemini (`{item['model']}`)"
+                    if item["source"] == "Gemini" and item.get("model")
+                    else item["source"]
+                )
+                note_txt = f" · _{item['note']}_" if item.get("note") else ""
+                st.caption(f"Source: **{src_label}**{note_txt}")
+                st.markdown(item["answer"])
+                st.divider()
+
+    with st.expander("Context provided to Commander", expanded=False):
+        st.text(chat_context)
+
+
 def main() -> None:
     cfg = load_config()
     st.set_page_config(page_title=cfg["app"]["title"], layout="wide")
@@ -404,8 +503,9 @@ def main() -> None:
         }
     )
 
-    tab_sim, tab_eval, tab_model, tab_chat = st.tabs(
-        ["Live Simulation", "30-Seed Benchmark", "Risk Model & Config", "Ask the Commander"]
+    _inject_fab_css()
+    tab_sim, tab_eval, tab_model = st.tabs(
+        ["Live Simulation", "30-Seed Benchmark", "Risk Model & Config"]
     )
 
     with tab_sim:
@@ -585,76 +685,16 @@ def main() -> None:
         st.subheader("Active Configuration (config.yaml)")
         st.json(cfg, expanded=False)
 
-    with tab_chat:
-        st.subheader("Ask the Commander (Optional Gemini Chat)")
-        st.caption(
-            "Simulation Q&A only — uses Gemini when `GEMINI_API_KEY` is configured and "
-            "`google-genai` is installed; otherwise uses the offline **built-in answer** fallback. "
-            "Separate from the Adaption integration."
-        )
-
-        chat_context = build_chat_context(
-            frame=brief_fr,
-            policy=brief_pol,
-            briefing_text=brief_match.briefing,
-            briefing_source=brief_match.source,
-            repo_root=project_root(),
-        )
-
-        if "commander_chat_history" not in st.session_state:
-            st.session_state["commander_chat_history"] = []
-
-        # 3 suggested question buttons
-        st.markdown("**Suggested questions**")
-        s_cols = st.columns(3)
-        queued_q: Optional[str] = None
-        for idx, (scol, sq) in enumerate(zip(s_cols, SUGGESTED_QUESTIONS)):
-            with scol:
-                if st.button(sq, key=f"commander_sugg_{idx}", width="stretch"):
-                    queued_q = sq
-
-        # Free-text input form strictly inside this tab
-        with st.form("commander_chat_form", clear_on_submit=True):
-            user_q = st.text_input(
-                "Ask about the current simulation step:",
-                placeholder="e.g., What is the wind doing and where are the units?",
-            )
-            c_send, c_clear = st.columns([4, 1])
-            submitted = c_send.form_submit_button("Ask", width="stretch")
-            cleared = c_clear.form_submit_button("Clear History", width="stretch")
-
-        if cleared:
-            st.session_state["commander_chat_history"] = []
-        elif queued_q or (submitted and user_q.strip()):
-            q_text = queued_q if queued_q else user_q.strip()
-            resp = commander_answer(q_text, chat_context)
-            st.session_state["commander_chat_history"].append(
-                {
-                    "question": q_text,
-                    "answer": resp.text,
-                    "source": resp.source,
-                    "model": resp.model,
-                    "note": resp.note,
-                }
-            )
-
-        if not st.session_state["commander_chat_history"]:
-            st.info("Click a suggested question or ask about burned area, wind, units, risk cells, or benchmark results.")
-        else:
-            for item in reversed(st.session_state["commander_chat_history"]):
-                st.markdown(f"**You:** {item['question']}")
-                src_label = (
-                    f"Gemini (`{item['model']}`)"
-                    if item["source"] == "Gemini" and item.get("model")
-                    else item["source"]
-                )
-                note_txt = f" · _{item['note']}_" if item.get("note") else ""
-                st.caption(f"Source: **{src_label}**{note_txt}")
-                st.markdown(item["answer"])
-                st.divider()
-
-        with st.expander("Context provided to Commander", expanded=False):
-            st.text(chat_context)
+    # Floating bottom-right AI Commander button (visible across all tabs)
+    chat_context = build_chat_context(
+        frame=brief_fr,
+        policy=brief_pol,
+        briefing_text=brief_match.briefing,
+        briefing_source=brief_match.source,
+        repo_root=project_root(),
+    )
+    if st.button("💬 AI Commander", key="commander_fab", help="Open Ask the Commander chat"):
+        _render_commander_dialog(chat_context)
 
 
 if __name__ == "__main__":
