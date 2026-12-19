@@ -1,0 +1,4 @@
+# Optional dependency for the "Ask the Commander" Gemini chat tab (src/chat.py).
+# Not required for the offline core simulator, LightGBM risk model, optimiser,
+# unit tests, or the built-in offline chat fallback.
+google-genai>=1.0.0

@@ -1,0 +1,341 @@
+{
+  "n_seeds": 30,
+  "base_seed": 42,
+  "grid_shape": [
+    64,
+    64
+  ],
+  "cell_size_m": 100.0,
+  "step_minutes": 10,
+  "max_steps": 90,
+  "risk_model_used": true,
+  "policies": {
+    "no_intervention": {
+      "n_seeds": 30,
+      "containment_rate_pct": 26.67,
+      "burned_ha": {
+        "mean": 2172.933,
+        "std": 466.495,
+        "median": 2229.0,
+        "min": 1178.0,
+        "max": 3272.0
+      },
+      "burned_pct": {
+        "mean": 56.44,
+        "std": 12.117,
+        "median": 57.896,
+        "min": 30.597,
+        "max": 84.987
+      },
+      "saved_ha": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "suppressed_ha": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_active_ha": {
+        "mean": 189.433,
+        "std": 39.873,
+        "median": 187.0,
+        "min": 104.0,
+        "max": 265.0
+      },
+      "containment_step": {
+        "mean": 88.933,
+        "std": 2.803,
+        "median": 90.0,
+        "min": 78.0,
+        "max": 90.0
+      },
+      "containment_min": {
+        "mean": 889.333,
+        "std": 28.031,
+        "median": 900.0,
+        "min": 780.0,
+        "max": 900.0
+      },
+      "assets_burned": {
+        "mean": 189.073,
+        "std": 60.886,
+        "median": 181.005,
+        "min": 91.525,
+        "max": 282.607
+      },
+      "charges_used": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "cells_extinguished": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "cells_retarded": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "burning_violations": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runtime_s": {
+        "mean": 0.021,
+        "std": 0.002,
+        "median": 0.021,
+        "min": 0.015,
+        "max": 0.024
+      }
+    },
+    "baseline": {
+      "n_seeds": 30,
+      "containment_rate_pct": 96.67,
+      "burned_ha": {
+        "mean": 71.4,
+        "std": 242.451,
+        "median": 7.0,
+        "min": 2.0,
+        "max": 1009.0
+      },
+      "burned_pct": {
+        "mean": 1.855,
+        "std": 6.297,
+        "median": 0.182,
+        "min": 0.052,
+        "max": 26.208
+      },
+      "saved_ha": {
+        "mean": 2101.533,
+        "std": 549.999,
+        "median": 2225.5,
+        "min": 872.0,
+        "max": 3263.0
+      },
+      "suppressed_ha": {
+        "mean": 45.933,
+        "std": 45.948,
+        "median": 35.0,
+        "min": 12.0,
+        "max": 214.0
+      },
+      "peak_active_ha": {
+        "mean": 18.2,
+        "std": 27.565,
+        "median": 12.0,
+        "min": 6.0,
+        "max": 144.0
+      },
+      "containment_step": {
+        "mean": 12.933,
+        "std": 18.549,
+        "median": 7.0,
+        "min": 4.0,
+        "max": 90.0
+      },
+      "containment_min": {
+        "mean": 129.333,
+        "std": 185.49,
+        "median": 70.0,
+        "min": 40.0,
+        "max": 900.0
+      },
+      "assets_burned": {
+        "mean": 6.556,
+        "std": 25.858,
+        "median": 0.029,
+        "min": 0.0,
+        "max": 134.739
+      },
+      "charges_used": {
+        "mean": 17.633,
+        "std": 19.022,
+        "median": 12.0,
+        "min": 3.0,
+        "max": 84.0
+      },
+      "cells_extinguished": {
+        "mean": 21.933,
+        "std": 32.302,
+        "median": 12.5,
+        "min": 4.0,
+        "max": 141.0
+      },
+      "cells_retarded": {
+        "mean": 24.0,
+        "std": 14.434,
+        "median": 21.0,
+        "min": 8.0,
+        "max": 82.0
+      },
+      "burning_violations": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runtime_s": {
+        "mean": 0.038,
+        "std": 0.03,
+        "median": 0.032,
+        "min": 0.011,
+        "max": 0.136
+      }
+    },
+    "optimized": {
+      "n_seeds": 30,
+      "containment_rate_pct": 100.0,
+      "burned_ha": {
+        "mean": 10.467,
+        "std": 6.124,
+        "median": 9.0,
+        "min": 2.0,
+        "max": 30.0
+      },
+      "burned_pct": {
+        "mean": 0.272,
+        "std": 0.159,
+        "median": 0.234,
+        "min": 0.052,
+        "max": 0.779
+      },
+      "saved_ha": {
+        "mean": 2162.467,
+        "std": 465.361,
+        "median": 2222.5,
+        "min": 1167.0,
+        "max": 3251.0
+      },
+      "suppressed_ha": {
+        "mean": 30.367,
+        "std": 10.836,
+        "median": 31.5,
+        "min": 13.0,
+        "max": 54.0
+      },
+      "peak_active_ha": {
+        "mean": 12.667,
+        "std": 6.233,
+        "median": 13.0,
+        "min": 6.0,
+        "max": 36.0
+      },
+      "containment_step": {
+        "mean": 7.2,
+        "std": 1.54,
+        "median": 7.0,
+        "min": 5.0,
+        "max": 11.0
+      },
+      "containment_min": {
+        "mean": 72.0,
+        "std": 15.403,
+        "median": 70.0,
+        "min": 50.0,
+        "max": 110.0
+      },
+      "assets_burned": {
+        "mean": 0.443,
+        "std": 0.728,
+        "median": 0.074,
+        "min": 0.0,
+        "max": 2.657
+      },
+      "charges_used": {
+        "mean": 9.733,
+        "std": 3.062,
+        "median": 9.5,
+        "min": 4.0,
+        "max": 16.0
+      },
+      "cells_extinguished": {
+        "mean": 8.967,
+        "std": 4.39,
+        "median": 8.0,
+        "min": 3.0,
+        "max": 20.0
+      },
+      "cells_retarded": {
+        "mean": 21.4,
+        "std": 6.956,
+        "median": 22.5,
+        "min": 8.0,
+        "max": 36.0
+      },
+      "burning_violations": {
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "runtime_s": {
+        "mean": 0.058,
+        "std": 0.012,
+        "median": 0.057,
+        "min": 0.04,
+        "max": 0.085
+      }
+    }
+  },
+  "comparisons_optimized_vs_baseline": [
+    {
+      "metric": "burned_ha",
+      "reference": "baseline",
+      "challenger": "optimized",
+      "mean_diff": -60.933,
+      "std_diff": 240.131,
+      "pct_change": -85.34,
+      "paired_ttest_p": 0.175153,
+      "wilcoxon_p": 0.045268
+    },
+    {
+      "metric": "containment_min",
+      "reference": "baseline",
+      "challenger": "optimized",
+      "mean_diff": -57.333,
+      "std_diff": 177.043,
+      "pct_change": -44.33,
+      "paired_ttest_p": 0.08661,
+      "wilcoxon_p": 0.012416
+    },
+    {
+      "metric": "peak_active_ha",
+      "reference": "baseline",
+      "challenger": "optimized",
+      "mean_diff": -5.533,
+      "std_diff": 25.05,
+      "pct_change": -30.4,
+      "paired_ttest_p": 0.236097,
+      "wilcoxon_p": 0.953572
+    },
+    {
+      "metric": "assets_burned",
+      "reference": "baseline",
+      "challenger": "optimized",
+      "mean_diff": -6.113,
+      "std_diff": 25.744,
+      "pct_change": -93.25,
+      "paired_ttest_p": 0.203633,
+      "wilcoxon_p": 0.180775
+    }
+  ]
+}

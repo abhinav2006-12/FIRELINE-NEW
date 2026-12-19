@@ -1,0 +1,47 @@
+{
+  "feature_names": [
+    "p_base",
+    "moisture",
+    "elevation_m",
+    "slope_mag",
+    "slope_along_wind",
+    "fuel",
+    "asset_value",
+    "dist_to_burning",
+    "burning_nbrs_1",
+    "burning_nbrs_2",
+    "upwind_burning_score",
+    "wind_speed_mps",
+    "wind_dr",
+    "wind_dc",
+    "analytic_local_p"
+  ],
+  "horizon_steps": 6,
+  "n_train_samples": 75600,
+  "n_val_samples": 21600,
+  "train_positive_rate": 0.1215,
+  "metrics": {
+    "val_roc_auc": 0.9774,
+    "val_logloss": 0.119,
+    "val_brier": 0.0384,
+    "val_f1_at_0.5": 0.745,
+    "val_positive_rate": 0.1116
+  },
+  "feature_importance_gain": {
+    "dist_to_burning": 0.6539,
+    "upwind_burning_score": 0.1501,
+    "burning_nbrs_2": 0.0362,
+    "wind_speed_mps": 0.0312,
+    "elevation_m": 0.0198,
+    "p_base": 0.0196,
+    "asset_value": 0.0167,
+    "analytic_local_p": 0.0155,
+    "moisture": 0.0148,
+    "slope_along_wind": 0.0143,
+    "wind_dr": 0.0129,
+    "wind_dc": 0.0087,
+    "slope_mag": 0.0044,
+    "fuel": 0.0016,
+    "burning_nbrs_1": 0.0005
+  }
+}

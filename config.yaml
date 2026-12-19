@@ -1,0 +1,152 @@
+# Fireline - Single configuration file for all simulation, model, agent, and evaluation parameters.
+# Fully offline; all stochastic components use explicit seeded RNGs.
+
+grid:
+  rows: 64
+  cols: 64
+  cell_size_m: 100.0        # 100 m x 100 m = 1 ha per cell
+  step_minutes: 10          # 10-min simulation time steps
+  max_steps: 90             # 90 steps = 15 hours
+
+rng:
+  base_seed: 42
+  eval_seeds: 30            # Number of paired seeds for evaluation (mean ± std)
+
+fuel:
+  # Integer fuel codes:
+  # 0 = non_burnable (water / rock / road)
+  # 1 = grass
+  # 2 = shrub
+  # 3 = timber
+  # 4 = dense_brush
+  names:
+    0: non_burnable
+    1: grass
+    2: shrub
+    3: timber
+    4: dense_brush
+  p_base:
+    0: 0.0
+    1: 0.28
+    2: 0.22
+    3: 0.16
+    4: 0.30
+  burn_duration_steps:
+    0: 0
+    1: 2
+    2: 3
+    3: 5
+    4: 4
+  colors:
+    0: "#64748b"
+    1: "#bef264"
+    2: "#84cc16"
+    3: "#166534"
+    4: "#365314"
+
+spread:
+  # p = p_base(fuel) * f_wind * f_slope * f_moisture / distance
+  wind_speed_coeff: 0.14    # f_wind = exp(wind_speed_coeff * speed_mps * cos_align)
+  slope_coeff: 3.0          # f_slope = exp(slope_coeff * clip(rise_over_run, -1, 1))
+  moisture_coeff: 1.8       # f_moisture = exp(-moisture_coeff * moisture)
+  max_prob: 1.0
+  min_prob: 0.0
+
+landscape:
+  elevation_min_m: 100.0
+  elevation_max_m: 650.0
+  elevation_sigma: 7.5      # Gaussian smoothing sigma for DEM ridges/hills
+  fuel_sigma: 3.2           # Spatial correlation length for fuel patches
+  non_burnable_fraction: 0.06
+  moisture_base: 0.24
+  moisture_elevation_effect: 0.08
+  moisture_noise_std: 0.07
+  moisture_min: 0.05
+  moisture_max: 0.90
+  asset_clusters: 3         # Number of high-value WUI/asset zones on the map
+  asset_radius: 4.0
+
+weather:
+  wind_speed_mps: 6.5       # Base wind speed (m/s)
+  wind_dir_deg: 65.0        # Direction wind blows TO (0=N, 90=E, 180=S, 270=W)
+  wind_speed_jitter: 0.8    # Per-step random walk std dev (m/s)
+  wind_dir_jitter_deg: 4.0  # Per-step direction jitter std dev (deg)
+  wind_speed_min: 0.0
+  wind_speed_max: 16.0
+  dynamic_wind: true
+
+ignition:
+  mode: seeded              # "seeded" or "fixed"
+  fixed_cells:
+    - [32, 20]
+    - [32, 21]
+    - [33, 20]
+  count: 3                  # Seeded ignition cluster size
+  margin_cells: 12          # Keep initial ignition away from grid edges
+  downwind_bias: true       # Bias ignition slightly upwind so fire has room to run
+
+units:
+  count: 6
+  speed: 2                  # Cells per 10-min step (200 m / 10 min)
+  charges: 14               # Total suppression charges per unit
+  radius: 1.5               # Suppression radius in cells (1.5 covers 3x3 Moore neighborhood)
+  cooldown: 1               # Steps before unit can suppress again after using a charge
+  avoid_non_burnable: true  # Ground units route around water/rock
+  suppress_unburned_line: true  # Allow building retardant line on threatened unburned cells
+  spawn_distance_min: 8     # Min initial distance (cells) from ignition centroid
+  spawn_distance_max: 16    # Max initial distance (cells) from ignition centroid
+  spawn_mode: perimeter     # "perimeter" (spread around ignition) or "base" (single staging camp)
+
+optimizer:
+  max_candidates: 40        # Cap candidate perimeter cells scored per step
+  front_align_threshold: 0.35   # cos_align >= threshold classified as "front" (head)
+  flank_align_abs_max: 0.65     # |cos_align| <= threshold (and < front) classified as "flank"
+  weight_wind_front: 3.0    # Head-fire alignment reward
+  weight_flank: 1.8         # Flank containment reward
+  weight_fuel: 1.6          # High p_base fuel hazard weight
+  weight_slope: 1.2         # Uphill spread potential weight
+  weight_spread_neighbors: 1.4  # Number of unburned burnable neighbors threatened
+  weight_risk_model: 2.2    # Weight on LightGBM predicted burn probability (when available)
+  weight_asset: 1.5         # High-value asset proximity reward
+  distance_penalty: 0.18    # Travel cost penalty per cell of distance from unit
+  cooldown_distance_penalty: 0.10
+  standoff_bonus: 0.35      # Slight preference for safe adjacent cells with >1 burning neighbor
+  use_risk_model: true      # Use trained LightGBM model if available on disk
+
+risk_model:
+  model_path: artifacts/risk_model.txt
+  meta_path: artifacts/risk_model_meta.json
+  horizon_steps: 6          # Predict probability cell burns within next 6 steps (1 hour)
+  n_training_runs: 18       # Offline simulator rollouts used to build training dataset
+  sample_steps: [6, 12, 18, 24, 32, 40]
+  max_samples_per_snapshot: 900
+  train_fraction: 0.8
+  lgbm_params:
+    objective: binary
+    metric: binary_logloss
+    learning_rate: 0.05
+    num_leaves: 31
+    max_depth: 6
+    n_estimators: 220
+    subsample: 0.85
+    colsample_bytree: 0.85
+    min_child_samples: 30
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    n_jobs: -1
+    verbose: -1
+
+evaluation:
+  output_dir: outputs
+  runs_csv: outputs/evaluation_runs.csv
+  summary_json: outputs/evaluation_summary.json
+  include_no_intervention: true
+  policies:
+    - no_intervention
+    - baseline
+    - optimized
+
+app:
+  title: "Fireline — Wildfire Suppression Simulator & Optimizer"
+  default_policy: optimized
+  default_seed: 42
