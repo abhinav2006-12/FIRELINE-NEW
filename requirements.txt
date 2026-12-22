@@ -7,3 +7,6 @@ streamlit>=1.50
 plotly>=5.18
 pyyaml>=6.0
 pytest>=7.4
+# Optional runtime dependency for live Gemini responses in AI Commander
+# (app still runs fully offline via built-in answer when GEMINI_API_KEY is unset)
+google-genai>=1.0.0
