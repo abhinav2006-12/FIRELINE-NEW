@@ -33,6 +33,8 @@ class BriefingRecord:
     prompt: str
     completion: str
     source_file: str
+    original_completion: Optional[str] = None
+    has_enhanced: bool = False
 
 
 @dataclass
@@ -40,10 +42,125 @@ class BriefingMatch:
     """Returned briefing along with provenance and similarity score."""
 
     briefing: str
-    source: str                 # "adapted" or "template_fallback"
+    source: str                 # "adapted", "original", or "template_fallback"
     score: float
     matched_prompt: Optional[str] = None
     source_file: Optional[str] = None
+    drift_reasons: Optional[List[str]] = None
+
+
+_COMPASS_WORDS: Dict[str, str] = {
+    "north": "N",
+    "northeast": "NE",
+    "east": "E",
+    "southeast": "SE",
+    "south": "S",
+    "southwest": "SW",
+    "west": "W",
+    "northwest": "NW",
+}
+_COMPASS_INV: Dict[str, str] = {v: k for k, v in _COMPASS_WORDS.items()}
+_COMPASS_FULL_PAT = r"(?:northeast|southeast|southwest|northwest|north|south|east|west|NE|SE|SW|NW|N|E|S|W)"
+_UNIT_ID_RE = re.compile(r"\bU(\d+)\b")
+_COORD_PAIR_RE = re.compile(r"\((\d+)\s*,\s*(\d+)\)")
+
+
+def _extract_prompt_facts(prompt: str) -> Dict[str, Any]:
+    facts: Dict[str, Any] = {}
+    for pat, key in [
+        (r"step=(\d+)", "step"),
+        (r"burning=(\d+(?:\.\d+)?)ha", "burning_ha"),
+        (r"burned=(\d+(?:\.\d+)?)ha", "burned_ha"),
+        (r"suppressed=(\d+(?:\.\d+)?)ha", "suppressed_ha"),
+        (r"(\d+(?:\.\d+)?)m/s", "wind_speed"),
+        (r"\((\d+(?:\.\d+)?)deg\)", "wind_dir"),
+        (r"wind=\w+\s+([NSEW]{1,2})\s+", "compass"),
+    ]:
+        m = re.search(pat, prompt, re.I)
+        if m:
+            facts[key] = m.group(1).upper() if key == "compass" else float(m.group(1))
+    return facts
+
+
+def _number_in_text(val: float, text: str) -> bool:
+    if abs(val - round(val)) < 1e-9:
+        iv = int(round(val))
+        return bool(
+            re.search(
+                rf"(?<![\d.]){re.escape(str(iv))}(?![\d])|(?<![\d.]){re.escape(f'{iv:,}')}(?![\d])",
+                text,
+            )
+        )
+    s = f"{val:.1f}"
+    return bool(re.search(rf"(?<![\d.]){re.escape(s)}(?![\d])", text))
+
+
+def check_briefing_consistency(
+    prompt: str,
+    original_completion: str,
+    adapted_completion: str,
+) -> List[str]:
+    """Check whether an adapted completion agrees with prompt facts and original unit assignments.
+
+    Returns a list of drift reasons (empty list means consistent).
+    """
+    reasons: List[str] = []
+    pf = _extract_prompt_facts(prompt)
+
+    # 1. Core numeric metrics from prompt must be present verbatim (allowing thousands commas)
+    for key, label in [
+        ("burning_ha", "burning"),
+        ("burned_ha", "burned"),
+        ("suppressed_ha", "suppressed"),
+        ("wind_speed", "wind_speed"),
+        ("wind_dir", "wind_dir"),
+    ]:
+        if key in pf and not _number_in_text(float(pf[key]), adapted_completion):
+            reasons.append(f"missing_or_altered_{label}:{pf[key]}")
+
+    # 2. Compass direction must appear and must not be flipped to "from <dir>"
+    if "compass" in pf:
+        exp_dir = str(pf["compass"])
+        has_abbr = bool(re.search(rf"(?<![A-Za-z]){re.escape(exp_dir)}(?![A-Za-z])", adapted_completion))
+        word = _COMPASS_INV.get(exp_dir, exp_dir)
+        has_word = bool(re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", adapted_completion, re.I))
+        if not (has_abbr or has_word):
+            reasons.append(f"missing_wind_dir:{exp_dir}")
+        if re.search(rf"wind(?:[^\n]{{0,40}}?)\bfrom\s+(?:the\s+)?{_COMPASS_FULL_PAT}\b", adapted_completion, re.I):
+            reasons.append(f"reversed_wind_from_vs_toward:{exp_dir}")
+
+    # 3. Unit IDs (U0..U11) must match original completion (no invented or dropped units)
+    o_units = {f"U{m}" for m in _UNIT_ID_RE.findall(original_completion)}
+    a_units = {f"U{m}" for m in _UNIT_ID_RE.findall(adapted_completion)}
+    inv_u = sorted(a_units - o_units)
+    if inv_u:
+        reasons.append(f"invented_units:{inv_u}")
+    miss_u = sorted(o_units - a_units)
+    if miss_u:
+        reasons.append(f"missing_units:{miss_u}")
+
+    # 4. Coordinates (row, col) must not be invented
+    o_coords = {(int(a), int(b)) for a, b in _COORD_PAIR_RE.findall(original_completion)}
+    a_coords = {(int(a), int(b)) for a, b in _COORD_PAIR_RE.findall(adapted_completion)}
+    inv_c = sorted(a_coords - o_coords)
+    if inv_c:
+        reasons.append(f"invented_coords:{inv_c[:3]}")
+
+    # 5. Invented metric quantities (ha, m/s, deg/°) absent from prompt and original completion
+    for pat, label in [
+        (r"(\d[\d,]*(?:\.\d+)?)\s*ha\b", "ha"),
+        (r"(\d+(?:\.\d+)?)\s*m/s", "ms"),
+        (r"(\d+(?:\.\d+)?)\s*(?:deg|°)", "deg"),
+    ]:
+        allowed = {float(m.replace(",", "")) for m in re.findall(pat, prompt, re.I)} | {
+            float(m.replace(",", "")) for m in re.findall(pat, original_completion, re.I)
+        }
+        found = {float(m.replace(",", "")) for m in re.findall(pat, adapted_completion, re.I)}
+        inv = sorted(found - allowed)
+        if inv:
+            reasons.append(f"invented_{label}:{inv[:4]}")
+
+    return reasons
 
 
 def _state_to_dict(sim_state: Any) -> Dict[str, Any]:
@@ -193,24 +310,45 @@ def _find_adapted_files(adapted_dir: Path) -> List[Path]:
 
 
 def _row_to_record(row: Mapping[str, Any], source_file: str) -> Optional[BriefingRecord]:
-    # Support common column aliases in adapted output
+    # Support common column aliases in adapted output.
+    # Adaption keeps the original in `completion`/`original_completion` and writes
+    # rewritten output into `enhanced_completion` / `final_completion`.
     prompt = str(
         row.get("prompt")
+        or row.get("original_prompt")
         or row.get("instruction")
         or row.get("input")
         or row.get("adapted_prompt")
         or ""
     ).strip()
-    completion = str(
-        row.get("completion")
-        or row.get("response")
-        or row.get("output")
+    orig_completion = str(
+        row.get("original_completion")
+        or row.get("completion")
+        or ""
+    ).strip()
+    enhanced_completion = str(
+        row.get("enhanced_completion")
+        or row.get("final_completion")
         or row.get("adapted_completion")
         or ""
     ).strip()
-    if not completion:
+    fallback_completion = str(
+        row.get("completion")
+        or row.get("response")
+        or row.get("output")
+        or ""
+    ).strip()
+    has_enhanced = bool(enhanced_completion and orig_completion and enhanced_completion != orig_completion)
+    chosen = enhanced_completion if enhanced_completion else fallback_completion
+    if not chosen:
         return None
-    return BriefingRecord(prompt=prompt, completion=completion, source_file=source_file)
+    return BriefingRecord(
+        prompt=prompt,
+        completion=chosen,
+        source_file=source_file,
+        original_completion=orig_completion or None,
+        has_enhanced=has_enhanced,
+    )
 
 
 def load_adapted_briefings(adapted_dir: Path = DEFAULT_ADAPTED_DIR) -> List[BriefingRecord]:
@@ -295,13 +433,38 @@ def _tfidf_cosine_scores(query_tokens: Sequence[str], docs: Sequence[Sequence[st
     return scores
 
 
+def audit_adapted_briefings(adapted_dir: Path = DEFAULT_ADAPTED_DIR) -> Dict[str, Any]:
+    """Audit all loaded rows in data/adapted/ for consistency against prompt & original completion."""
+    records = load_adapted_briefings(adapted_dir)
+    n_pass = 0
+    n_drift = 0
+    reason_counts: Counter[str] = Counter()
+    for r in records:
+        if r.original_completion and r.has_enhanced:
+            reasons = check_briefing_consistency(r.prompt, r.original_completion, r.completion)
+        else:
+            reasons = []
+        if reasons:
+            n_drift += 1
+            for rs in reasons:
+                reason_counts[rs.split(":")[0]] += 1
+        else:
+            n_pass += 1
+    return {
+        "total_rows": len(records),
+        "consistent_rows": n_pass,
+        "drifted_rows": n_drift,
+        "reason_counts": dict(reason_counts.most_common()),
+    }
+
+
 def get_briefing(
     sim_state: Any,
     adapted_dir: Path = DEFAULT_ADAPTED_DIR,
     records: Optional[Sequence[BriefingRecord]] = None,
     min_score: float = 0.05,
 ) -> BriefingMatch:
-    """Return the best-matching adapted briefing for sim_state, or template fallback."""
+    """Return the best-matching consistent adapted briefing, original row, or template fallback."""
     loaded = list(records) if records is not None else load_adapted_briefings(adapted_dir)
     if not loaded:
         return BriefingMatch(
@@ -312,7 +475,10 @@ def get_briefing(
 
     query_text = state_to_query_text(sim_state)
     query_tokens = _tokenize(query_text)
-    doc_tokens = [_tokenize(f"{r.prompt} {r.completion}") for r in loaded]
+    doc_tokens = [
+        _tokenize(f"{r.prompt} {r.original_completion or r.completion}")
+        for r in loaded
+    ]
     scores = _tfidf_cosine_scores(query_tokens, doc_tokens)
 
     best_idx = max(range(len(scores)), key=lambda i: scores[i])
@@ -325,12 +491,25 @@ def get_briefing(
         )
 
     best = loaded[best_idx]
+    if best.has_enhanced and best.original_completion:
+        drift = check_briefing_consistency(best.prompt, best.original_completion, best.completion)
+        if drift:
+            return BriefingMatch(
+                briefing=best.original_completion,
+                source="original",
+                score=round(best_score, 4),
+                matched_prompt=best.prompt,
+                source_file=best.source_file,
+                drift_reasons=drift,
+            )
+
     return BriefingMatch(
         briefing=best.completion,
         source="adapted",
         score=round(best_score, 4),
         matched_prompt=best.prompt,
         source_file=best.source_file,
+        drift_reasons=[],
     )
 
 

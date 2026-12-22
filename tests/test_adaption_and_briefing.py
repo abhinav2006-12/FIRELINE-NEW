@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from src.adaption_step import AdaptionStepError, run_adaption_step
-from src.briefing import get_briefing, load_adapted_briefings
+from src.briefing import check_briefing_consistency, get_briefing, load_adapted_briefings
 
 
 def _write_csv(path: Path, fieldnames, rows) -> None:
@@ -192,3 +192,64 @@ def test_briefing_matches_best_adapted_csv_record(tmp_path):
     m2 = get_briefing(contained_state, adapted_dir=adapted_dir)
     assert m2.source == "adapted"
     assert "mop-up" in m2.briefing
+
+
+def test_briefing_drift_gate_falls_back_to_original(tmp_path):
+    prompt = (
+        "Fireline briefing | seed=2 policy=baseline step=60 T+600m | severity=critical | "
+        "wind=extreme E 14.9m/s (103deg) | burning=64ha burned=1517ha suppressed=231ha "
+        "new=23ha assets=189.05 | units=8 ready=3 charges_left=17"
+    )
+    orig = (
+        "[T+600 min | CRITICAL | BASELINE | Seed 2] Active: 64 ha (+23 ha ignited last step), "
+        "cumulative burned: 1517 ha, suppressed: 231 ha. Wind: extreme 14.9 m/s toward E (103 deg). "
+        "Assignments: U0(20,10)->(21,11), U2(22,12)->(23,13)."
+    )
+    drifted = (
+        "CRITICAL SITREP: Active 64 ha, burned 1,517 ha, suppressed 231 ha. "
+        "Wind 14.0 m/s from E (103 deg) driving spread W. Unit U0 assigned to (20,10)."
+    )
+    consistent = (
+        "CRITICAL SITREP: Active 64 ha, burned 1,517 ha, suppressed 231 ha. "
+        "Wind 14.9 m/s toward E (103 deg). Units U0(20,10)->(21,11), U2(22,12)->(23,13)."
+    )
+
+    reasons = check_briefing_consistency(prompt, orig, drifted)
+    assert any("missing_or_altered_wind_speed" in r for r in reasons)
+    assert any("reversed_wind_from_vs_toward" in r for r in reasons)
+    assert any("missing_units" in r for r in reasons)
+    assert check_briefing_consistency(prompt, orig, consistent) == []
+
+    # Verify get_briefing serves original (source='original') when enhanced_completion drifts
+    d_dir = tmp_path / "adapted_drift"
+    _write_csv(
+        d_dir / "briefings_adapted.csv",
+        ["prompt", "completion", "enhanced_completion"],
+        [{"prompt": prompt, "completion": orig, "enhanced_completion": drifted}],
+    )
+    st = {
+        "time_min": 600,
+        "burning_ha": 64,
+        "burned_ha": 1517,
+        "suppressed_ha": 231,
+        "wind_speed_mps": 14.9,
+        "wind_dir_deg": 103.0,
+        "assets_burned": 189.05,
+        "contained": False,
+        "policy": "baseline",
+    }
+    res_drift = get_briefing(st, adapted_dir=d_dir)
+    assert res_drift.source == "original"
+    assert res_drift.briefing == orig
+    assert res_drift.drift_reasons
+
+    # And serves enhanced_completion (source='adapted') when consistent
+    c_dir = tmp_path / "adapted_ok"
+    _write_csv(
+        c_dir / "briefings_adapted.csv",
+        ["prompt", "completion", "enhanced_completion"],
+        [{"prompt": prompt, "completion": orig, "enhanced_completion": consistent}],
+    )
+    res_ok = get_briefing(st, adapted_dir=c_dir)
+    assert res_ok.source == "adapted"
+    assert res_ok.briefing == consistent
