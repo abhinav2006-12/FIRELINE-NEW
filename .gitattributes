@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# LightGBM text model requires LF line endings (CRLF causes fatal parse error)
+artifacts/risk_model.txt text eol=lf
