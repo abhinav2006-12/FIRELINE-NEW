@@ -1,0 +1,4 @@
+scenario_id,split,initial_step,last_truth_step,initial_ignition_cell
+CAL01,calibration,0,72,C2015
+BLIND01,blind,0,72,C2015
+BLIND02,blind,0,72,C2015

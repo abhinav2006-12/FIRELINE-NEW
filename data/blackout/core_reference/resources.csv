@@ -1,0 +1,7 @@
+unit_id,start_cell,speed_m_per_min,capacity_cells,cooldown_min
+U1,C0000,90,8,30
+U2,C0063,80,10,40
+U3,C4032,70,12,45
+U4,C4095,100,6,25
+U5,C0032,60,14,50
+U6,C2048,85,9,35

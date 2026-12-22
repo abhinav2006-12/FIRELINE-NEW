@@ -37,6 +37,7 @@ from fireline.preprocess import (
 )
 from fireline.risk_model import load_risk_model, train_risk_model
 from fireline.simulator import generate_wind_series
+from src.blackout.ui import render_blackout_tab
 from src.briefing import get_briefing
 from src.chat import SUGGESTED_QUESTIONS, answer as commander_answer, build_context as build_chat_context
 
@@ -504,8 +505,8 @@ def main() -> None:
     )
 
     _inject_fab_css()
-    tab_sim, tab_eval, tab_model = st.tabs(
-        ["Live Simulation", "30-Seed Benchmark", "Risk Model & Config"]
+    tab_sim, tab_eval, tab_model, tab_blackout = st.tabs(
+        ["Live Simulation", "30-Seed Benchmark", "Risk Model & Config", "Blackout"]
     )
 
     with tab_sim:
@@ -684,6 +685,9 @@ def main() -> None:
 
         st.subheader("Active Configuration (config.yaml)")
         st.json(cfg, expanded=False)
+
+    with tab_blackout:
+        render_blackout_tab(project_root())
 
     # Floating bottom-right AI Commander button (visible across all tabs)
     chat_context = build_chat_context(

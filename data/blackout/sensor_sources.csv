@@ -1,0 +1,5 @@
+source_id,sensor_type,thermal_units,description
+DRONE_A,mobile infrared,fraction or pct,Mobile regional sampling; gaps and sensor artifacts possible
+DRONE_B,mobile infrared,fraction or pct,Independent mobile sampler; can conflict with DRONE_A
+SAT_A,remote infrared,fraction or pct,"Broad-area sampling, variable latency"
+GROUND_A,fixed heat nodes,fraction or pct,"Fixed grid anchors, sparse spatial coverage"

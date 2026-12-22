@@ -1,0 +1,1731 @@
+{
+  "mission": "THE BLACKOUT",
+  "mode": "full",
+  "elapsed_seconds": 133.04,
+  "seed": 42,
+  "ensemble_size": 100,
+  "spread_params_from_history": {
+    "intercept": -1.15372,
+    "fuel_logit_coef": 3.10582,
+    "moisture_coeff": 5.17715,
+    "slope_coeff": 2.46895,
+    "wind_speed_coeff": 0.12259,
+    "dist_logit_coef": -0.88386,
+    "n_samples": 11700
+  },
+  "spread_params_cal01": {
+    "p_base_scale": 0.58,
+    "wind_speed_coeff": 0.1,
+    "slope_coeff": 1.8,
+    "moisture_coeff": 2.8
+  },
+  "calibrator_cal01": {
+    "p_burning_now": {
+      "method": "platt",
+      "a": 1.0561,
+      "b": 0.70958,
+      "fitted": 1
+    },
+    "p_affected_now": {
+      "method": "platt",
+      "a": 1.05049,
+      "b": 1.8,
+      "fitted": 1
+    },
+    "p_new_affected_3": {
+      "method": "platt",
+      "a": 1.15825,
+      "b": 0.66744,
+      "fitted": 1
+    },
+    "p_new_affected_6": {
+      "method": "platt",
+      "a": 0.96968,
+      "b": 0.37523,
+      "fitted": 1
+    },
+    "p_affected_3": {
+      "method": "platt",
+      "a": 0.98498,
+      "b": 1.8,
+      "fitted": 1
+    },
+    "p_affected_6": {
+      "method": "platt",
+      "a": 0.8837,
+      "b": 1.8,
+      "fitted": 1
+    },
+    "p_burning_3": {
+      "method": "platt",
+      "a": 1.0561,
+      "b": 0.70958,
+      "fitted": 1
+    },
+    "p_burning_6": {
+      "method": "platt",
+      "a": 1.0561,
+      "b": 0.70958,
+      "fitted": 1
+    }
+  },
+  "cal01_metrics": {
+    "persistence": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.07522,
+        "logloss": 0.59333,
+        "roc_auc": 0.54344,
+        "pr_auc": 0.1131,
+        "ece": 0.07141
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.2221,
+        "logloss": 1.38208,
+        "roc_auc": 0.72314,
+        "pr_auc": 0.59097,
+        "ece": 0.15739
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.04612,
+        "logloss": 0.63715,
+        "roc_auc": 0.5,
+        "pr_auc": 0.0349,
+        "ece": 0.04612
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.08704,
+        "logloss": 1.20255,
+        "roc_auc": 0.5,
+        "pr_auc": 0.0692,
+        "ece": 0.08704
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.24396,
+        "logloss": 1.61093,
+        "roc_auc": 0.71396,
+        "pr_auc": 0.62119,
+        "ece": 0.19127
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.26433,
+        "logloss": 1.81851,
+        "roc_auc": 0.7079,
+        "pr_auc": 0.6486,
+        "ece": 0.22202
+      }
+    },
+    "no_assimilation": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.05343,
+        "logloss": 0.16857,
+        "roc_auc": 0.91682,
+        "pr_auc": 0.39875,
+        "ece": 0.01498
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.04697,
+        "logloss": 0.1574,
+        "roc_auc": 0.98762,
+        "pr_auc": 0.97795,
+        "ece": 0.03931
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.038,
+        "logloss": 0.131,
+        "roc_auc": 0.90303,
+        "pr_auc": 0.25005,
+        "ece": 0.00794
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.05994,
+        "logloss": 0.18806,
+        "roc_auc": 0.91262,
+        "pr_auc": 0.42837,
+        "ece": 0.01642
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.04933,
+        "logloss": 0.16798,
+        "roc_auc": 0.98737,
+        "pr_auc": 0.98146,
+        "ece": 0.04483
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.05381,
+        "logloss": 0.18136,
+        "roc_auc": 0.98483,
+        "pr_auc": 0.98102,
+        "ece": 0.04487
+      }
+    },
+    "unweighted_assimilation": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.05542,
+        "logloss": 0.20033,
+        "roc_auc": 0.90879,
+        "pr_auc": 0.42326,
+        "ece": 0.03393
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.16284,
+        "logloss": 0.50432,
+        "roc_auc": 0.96038,
+        "pr_auc": 0.91866,
+        "ece": 0.18987
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.03841,
+        "logloss": 0.15293,
+        "roc_auc": 0.88323,
+        "pr_auc": 0.28511,
+        "ece": 0.01828
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.06202,
+        "logloss": 0.22453,
+        "roc_auc": 0.89169,
+        "pr_auc": 0.45257,
+        "ece": 0.02893
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.17643,
+        "logloss": 0.55064,
+        "roc_auc": 0.95379,
+        "pr_auc": 0.92335,
+        "ece": 0.20813
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.18792,
+        "logloss": 0.58695,
+        "roc_auc": 0.94358,
+        "pr_auc": 0.92166,
+        "ece": 0.21881
+      }
+    },
+    "blackout_pf_raw": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.05891,
+        "logloss": 0.23978,
+        "roc_auc": 0.87997,
+        "pr_auc": 0.38174,
+        "ece": 0.04128,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 17269,
+            "mean_pred": 0.0081,
+            "obs_freq": 0.0404
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1115,
+            "mean_pred": 0.1446,
+            "obs_freq": 0.2565
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 562,
+            "mean_pred": 0.2412,
+            "obs_freq": 0.3185
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 269,
+            "mean_pred": 0.3451,
+            "obs_freq": 0.4424
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 166,
+            "mean_pred": 0.4427,
+            "obs_freq": 0.6928
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 67,
+            "mean_pred": 0.5316,
+            "obs_freq": 0.6567
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 2,
+            "mean_pred": 0.6463,
+            "obs_freq": 1.0
+          }
+        ]
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.20637,
+        "logloss": 0.74198,
+        "roc_auc": 0.93634,
+        "pr_auc": 0.87574,
+        "ece": 0.23207,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 14749,
+            "mean_pred": 0.0102,
+            "obs_freq": 0.2103
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 588,
+            "mean_pred": 0.1478,
+            "obs_freq": 0.369
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 554,
+            "mean_pred": 0.25,
+            "obs_freq": 0.5614
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 611,
+            "mean_pred": 0.3516,
+            "obs_freq": 0.7741
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1365,
+            "mean_pred": 0.4477,
+            "obs_freq": 0.9531
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 235,
+            "mean_pred": 0.552,
+            "obs_freq": 0.8383
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 243,
+            "mean_pred": 0.6518,
+            "obs_freq": 0.93
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 319,
+            "mean_pred": 0.751,
+            "obs_freq": 1.0
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 603,
+            "mean_pred": 0.857,
+            "obs_freq": 0.9983
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 183,
+            "mean_pred": 0.9253,
+            "obs_freq": 1.0
+          }
+        ]
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.03991,
+        "logloss": 0.18142,
+        "roc_auc": 0.84933,
+        "pr_auc": 0.25205,
+        "ece": 0.02268,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 17783,
+            "mean_pred": 0.0095,
+            "obs_freq": 0.0285
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1192,
+            "mean_pred": 0.1404,
+            "obs_freq": 0.1711
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 415,
+            "mean_pred": 0.241,
+            "obs_freq": 0.3639
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 58,
+            "mean_pred": 0.3225,
+            "obs_freq": 0.5862
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 2,
+            "mean_pred": 0.4135,
+            "obs_freq": 0.5
+          }
+        ]
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.06613,
+        "logloss": 0.26916,
+        "roc_auc": 0.85959,
+        "pr_auc": 0.41941,
+        "ece": 0.03795,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 16129,
+            "mean_pred": 0.0095,
+            "obs_freq": 0.041
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1539,
+            "mean_pred": 0.1463,
+            "obs_freq": 0.2034
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 906,
+            "mean_pred": 0.243,
+            "obs_freq": 0.2649
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 460,
+            "mean_pred": 0.348,
+            "obs_freq": 0.4391
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 317,
+            "mean_pred": 0.4478,
+            "obs_freq": 0.6183
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 92,
+            "mean_pred": 0.5349,
+            "obs_freq": 0.8152
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 7,
+            "mean_pred": 0.6229,
+            "obs_freq": 0.8571
+          }
+        ]
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.22498,
+        "logloss": 0.81331,
+        "roc_auc": 0.92464,
+        "pr_auc": 0.88098,
+        "ece": 0.25476,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 13934,
+            "mean_pred": 0.0115,
+            "obs_freq": 0.2393
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 687,
+            "mean_pred": 0.1466,
+            "obs_freq": 0.3188
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 613,
+            "mean_pred": 0.2499,
+            "obs_freq": 0.54
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 772,
+            "mean_pred": 0.3534,
+            "obs_freq": 0.8187
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1526,
+            "mean_pred": 0.4483,
+            "obs_freq": 0.9528
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 199,
+            "mean_pred": 0.5513,
+            "obs_freq": 0.8342
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 307,
+            "mean_pred": 0.6523,
+            "obs_freq": 0.9218
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 382,
+            "mean_pred": 0.7528,
+            "obs_freq": 0.9895
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 762,
+            "mean_pred": 0.8593,
+            "obs_freq": 0.9987
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 268,
+            "mean_pred": 0.9259,
+            "obs_freq": 1.0
+          }
+        ]
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.24022,
+        "logloss": 0.8663,
+        "roc_auc": 0.91296,
+        "pr_auc": 0.88233,
+        "ece": 0.27003,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 13124,
+            "mean_pred": 0.0128,
+            "obs_freq": 0.2674
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 673,
+            "mean_pred": 0.1467,
+            "obs_freq": 0.3061
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 680,
+            "mean_pred": 0.2511,
+            "obs_freq": 0.5309
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 887,
+            "mean_pred": 0.3541,
+            "obs_freq": 0.7621
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 1773,
+            "mean_pred": 0.448,
+            "obs_freq": 0.9289
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 286,
+            "mean_pred": 0.5524,
+            "obs_freq": 0.8217
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 276,
+            "mean_pred": 0.6528,
+            "obs_freq": 0.9022
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 417,
+            "mean_pred": 0.7529,
+            "obs_freq": 0.9808
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 938,
+            "mean_pred": 0.8596,
+            "obs_freq": 0.9957
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 396,
+            "mean_pred": 0.9261,
+            "obs_freq": 1.0
+          }
+        ]
+      }
+    },
+    "blackout_pf_calibrated_loco_cv": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.05794,
+        "logloss": 0.22859,
+        "roc_auc": 0.68969,
+        "pr_auc": 0.33447,
+        "ece": 0.00627,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 16420,
+            "mean_pred": 0.0339,
+            "obs_freq": 0.034
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1162,
+            "mean_pred": 0.1452,
+            "obs_freq": 0.1842
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 698,
+            "mean_pred": 0.2472,
+            "obs_freq": 0.2622
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 464,
+            "mean_pred": 0.3445,
+            "obs_freq": 0.2823
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 302,
+            "mean_pred": 0.4468,
+            "obs_freq": 0.4139
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 221,
+            "mean_pred": 0.5475,
+            "obs_freq": 0.4751
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 156,
+            "mean_pred": 0.6459,
+            "obs_freq": 0.6987
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 26,
+            "mean_pred": 0.7214,
+            "obs_freq": 0.6538
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1,
+            "mean_pred": 0.8098,
+            "obs_freq": 1.0
+          }
+        ]
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.18677,
+        "logloss": 0.81251,
+        "roc_auc": 0.586,
+        "pr_auc": 0.68341,
+        "ece": 0.18164,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 9008,
+            "mean_pred": 0.0544,
+            "obs_freq": 0.3256
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 5061,
+            "mean_pred": 0.1356,
+            "obs_freq": 0.0069
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 322,
+            "mean_pred": 0.2468,
+            "obs_freq": 0.1584
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 300,
+            "mean_pred": 0.3478,
+            "obs_freq": 0.1867
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 289,
+            "mean_pred": 0.4483,
+            "obs_freq": 0.2837
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 306,
+            "mean_pred": 0.553,
+            "obs_freq": 0.3791
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 439,
+            "mean_pred": 0.6535,
+            "obs_freq": 0.5125
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 718,
+            "mean_pred": 0.757,
+            "obs_freq": 0.7591
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1636,
+            "mean_pred": 0.8382,
+            "obs_freq": 0.9395
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 1371,
+            "mean_pred": 0.9616,
+            "obs_freq": 0.9847
+          }
+        ]
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.03978,
+        "logloss": 0.16579,
+        "roc_auc": 0.67705,
+        "pr_auc": 0.21,
+        "ece": 0.00491,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 17525,
+            "mean_pred": 0.0249,
+            "obs_freq": 0.0272
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1247,
+            "mean_pred": 0.1419,
+            "obs_freq": 0.146
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 452,
+            "mean_pred": 0.2429,
+            "obs_freq": 0.3274
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 187,
+            "mean_pred": 0.3408,
+            "obs_freq": 0.3957
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 38,
+            "mean_pred": 0.4243,
+            "obs_freq": 0.4211
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 1,
+            "mean_pred": 0.5562,
+            "obs_freq": 0.0
+          }
+        ]
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.06674,
+        "logloss": 0.25465,
+        "roc_auc": 0.72166,
+        "pr_auc": 0.34616,
+        "ece": 0.01226,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 15844,
+            "mean_pred": 0.0338,
+            "obs_freq": 0.0365
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 1526,
+            "mean_pred": 0.1465,
+            "obs_freq": 0.2064
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 1016,
+            "mean_pred": 0.2466,
+            "obs_freq": 0.2953
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 523,
+            "mean_pred": 0.3455,
+            "obs_freq": 0.4092
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 300,
+            "mean_pred": 0.4479,
+            "obs_freq": 0.5067
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 210,
+            "mean_pred": 0.5408,
+            "obs_freq": 0.5333
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 31,
+            "mean_pred": 0.6266,
+            "obs_freq": 0.7097
+          }
+        ]
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.2066,
+        "logloss": 0.89125,
+        "roc_auc": 0.5978,
+        "pr_auc": 0.71454,
+        "ece": 0.25526,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 3886,
+            "mean_pred": 0.0138,
+            "obs_freq": 0.8127
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 8165,
+            "mean_pred": 0.1306,
+            "obs_freq": 0.0054
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 1374,
+            "mean_pred": 0.2154,
+            "obs_freq": 0.032
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 361,
+            "mean_pred": 0.3497,
+            "obs_freq": 0.1579
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 321,
+            "mean_pred": 0.4521,
+            "obs_freq": 0.1682
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 354,
+            "mean_pred": 0.5501,
+            "obs_freq": 0.2825
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 503,
+            "mean_pred": 0.654,
+            "obs_freq": 0.4891
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 857,
+            "mean_pred": 0.7576,
+            "obs_freq": 0.7433
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 1907,
+            "mean_pred": 0.8372,
+            "obs_freq": 0.9413
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 1722,
+            "mean_pred": 0.9607,
+            "obs_freq": 0.9826
+          }
+        ]
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.2302,
+        "logloss": 0.94981,
+        "roc_auc": 0.61474,
+        "pr_auc": 0.7375,
+        "ece": 0.28203,
+        "reliability_bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 3886,
+            "mean_pred": 0.0157,
+            "obs_freq": 0.8556
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 4204,
+            "mean_pred": 0.1595,
+            "obs_freq": 0.0109
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 4342,
+            "mean_pred": 0.2261,
+            "obs_freq": 0.0064
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 385,
+            "mean_pred": 0.3507,
+            "obs_freq": 0.1455
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 375,
+            "mean_pred": 0.452,
+            "obs_freq": 0.1973
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 392,
+            "mean_pred": 0.5497,
+            "obs_freq": 0.2857
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 584,
+            "mean_pred": 0.656,
+            "obs_freq": 0.4332
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 1153,
+            "mean_pred": 0.7571,
+            "obs_freq": 0.719
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 2124,
+            "mean_pred": 0.839,
+            "obs_freq": 0.9087
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 2005,
+            "mean_pred": 0.9609,
+            "obs_freq": 0.9825
+          }
+        ]
+      }
+    },
+    "blend_pf_no_assim_loco_cv": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.05343,
+        "logloss": 0.16857,
+        "roc_auc": 0.91682,
+        "pr_auc": 0.39875,
+        "ece": 0.01498
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.04697,
+        "logloss": 0.1574,
+        "roc_auc": 0.98762,
+        "pr_auc": 0.97795,
+        "ece": 0.03931
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.038,
+        "logloss": 0.131,
+        "roc_auc": 0.90303,
+        "pr_auc": 0.25005,
+        "ece": 0.00794
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.05994,
+        "logloss": 0.18806,
+        "roc_auc": 0.91262,
+        "pr_auc": 0.42837,
+        "ece": 0.01642
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.04933,
+        "logloss": 0.16798,
+        "roc_auc": 0.98737,
+        "pr_auc": 0.98146,
+        "ece": 0.04483
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.05381,
+        "logloss": 0.18136,
+        "roc_auc": 0.98483,
+        "pr_auc": 0.98102,
+        "ece": 0.04487
+      }
+    }
+  },
+  "cal01_variant_selection": {
+    "criterion": "mean_brier_across_4_primary_targets_CAL01_only",
+    "scores": {
+      "persistence": 0.10762,
+      "no_assimilation": 0.04958,
+      "unweighted_assimilation": 0.07967,
+      "blackout_pf_raw": 0.09283,
+      "blackout_pf_calibrated_loco_cv": 0.08781,
+      "blend_pf_no_assim_loco_cv": 0.04958
+    },
+    "selected_variant": "no_assimilation",
+    "blend_final_alpha_pf": 0.0,
+    "blend_loco_folds": [
+      {
+        "held_out_cutoff": 18,
+        "chosen_alpha_pf": 0.0,
+        "train_mean_brier": 0.05806
+      },
+      {
+        "held_out_cutoff": 30,
+        "chosen_alpha_pf": 0.0,
+        "train_mean_brier": 0.05373
+      },
+      {
+        "held_out_cutoff": 42,
+        "chosen_alpha_pf": 0.0,
+        "train_mean_brier": 0.0471
+      },
+      {
+        "held_out_cutoff": 54,
+        "chosen_alpha_pf": 0.0,
+        "train_mean_brier": 0.04431
+      },
+      {
+        "held_out_cutoff": 66,
+        "chosen_alpha_pf": 0.0,
+        "train_mean_brier": 0.04471
+      }
+    ]
+  },
+  "cal01_checkpoint_meta": [
+    {
+      "scenario_id": "CAL01",
+      "cutoff_step": 18,
+      "raw_thermal_avail": 5069,
+      "clean_thermal_used": 4550,
+      "raw_weather_avail": 376,
+      "ess": 91.51,
+      "ensemble_size": 100,
+      "replay_from_step": null,
+      "wind_speed_mps_at_cutoff": 7.4953,
+      "wind_dir_deg_at_cutoff": 246.23,
+      "expected_burning_ha": 73.0,
+      "expected_affected_ha": 136.6,
+      "expected_new_3_ha": 63.3,
+      "expected_new_6_ha": 141.2
+    },
+    {
+      "scenario_id": "CAL01",
+      "cutoff_step": 30,
+      "raw_thermal_avail": 8036,
+      "clean_thermal_used": 7184,
+      "raw_weather_avail": 553,
+      "ess": 58.41,
+      "ensemble_size": 100,
+      "replay_from_step": 6,
+      "wind_speed_mps_at_cutoff": 10.6689,
+      "wind_dir_deg_at_cutoff": 11.895,
+      "expected_burning_ha": 168.0,
+      "expected_affected_ha": 460.0,
+      "expected_new_3_ha": 125.7,
+      "expected_new_6_ha": 267.3
+    },
+    {
+      "scenario_id": "CAL01",
+      "cutoff_step": 42,
+      "raw_thermal_avail": 10916,
+      "clean_thermal_used": 9748,
+      "raw_weather_avail": 735,
+      "ess": 98.97,
+      "ensemble_size": 100,
+      "replay_from_step": 18,
+      "wind_speed_mps_at_cutoff": 10.1661,
+      "wind_dir_deg_at_cutoff": 25.853,
+      "expected_burning_ha": 233.5,
+      "expected_affected_ha": 905.9,
+      "expected_new_3_ha": 156.6,
+      "expected_new_6_ha": 325.8
+    },
+    {
+      "scenario_id": "CAL01",
+      "cutoff_step": 54,
+      "raw_thermal_avail": 14142,
+      "clean_thermal_used": 12634,
+      "raw_weather_avail": 954,
+      "ess": 93.48,
+      "ensemble_size": 100,
+      "replay_from_step": 30,
+      "wind_speed_mps_at_cutoff": 9.0195,
+      "wind_dir_deg_at_cutoff": 206.287,
+      "expected_burning_ha": 153.6,
+      "expected_affected_ha": 821.7,
+      "expected_new_3_ha": 103.9,
+      "expected_new_6_ha": 209.0
+    },
+    {
+      "scenario_id": "CAL01",
+      "cutoff_step": 66,
+      "raw_thermal_avail": 17533,
+      "clean_thermal_used": 15665,
+      "raw_weather_avail": 1191,
+      "ess": 47.09,
+      "ensemble_size": 100,
+      "replay_from_step": 42,
+      "wind_speed_mps_at_cutoff": 7.3104,
+      "wind_dir_deg_at_cutoff": 208.007,
+      "expected_burning_ha": 11.8,
+      "expected_affected_ha": 92.0,
+      "expected_new_3_ha": 6.3,
+      "expected_new_6_ha": 11.4
+    }
+  ],
+  "cal01_stress_test": [
+    {
+      "condition": "full_network",
+      "active_sources": [
+        "DRONE_A",
+        "DRONE_B",
+        "SAT_A",
+        "GROUND_A"
+      ],
+      "burning_now_brier": 0.05891,
+      "burning_now_auc": 0.87997,
+      "affected_now_brier": 0.20637,
+      "affected_now_auc": 0.93634,
+      "new_3_brier": 0.03991,
+      "new_3_auc": 0.84933,
+      "new_6_brier": 0.06613,
+      "new_6_auc": 0.85959
+    },
+    {
+      "condition": "drop_SAT_A",
+      "active_sources": [
+        "DRONE_A",
+        "DRONE_B",
+        "GROUND_A"
+      ],
+      "burning_now_brier": 0.05856,
+      "burning_now_auc": 0.86064,
+      "affected_now_brier": 0.19194,
+      "affected_now_auc": 0.94124,
+      "new_3_brier": 0.03978,
+      "new_3_auc": 0.82975,
+      "new_6_brier": 0.06542,
+      "new_6_auc": 0.85215
+    },
+    {
+      "condition": "drop_DRONE_B",
+      "active_sources": [
+        "DRONE_A",
+        "SAT_A",
+        "GROUND_A"
+      ],
+      "burning_now_brier": 0.05883,
+      "burning_now_auc": 0.88209,
+      "affected_now_brier": 0.20279,
+      "affected_now_auc": 0.93805,
+      "new_3_brier": 0.04,
+      "new_3_auc": 0.85421,
+      "new_6_brier": 0.06603,
+      "new_6_auc": 0.86437
+    },
+    {
+      "condition": "drop_DRONE_A_SAT_A",
+      "active_sources": [
+        "DRONE_B",
+        "GROUND_A"
+      ],
+      "burning_now_brier": 0.05657,
+      "burning_now_auc": 0.89898,
+      "affected_now_brier": 0.14652,
+      "affected_now_auc": 0.9639,
+      "new_3_brier": 0.03919,
+      "new_3_auc": 0.87059,
+      "new_6_brier": 0.06376,
+      "new_6_auc": 0.88239
+    },
+    {
+      "condition": "GROUND_A_only",
+      "active_sources": [
+        "GROUND_A"
+      ],
+      "burning_now_brier": 0.05538,
+      "burning_now_auc": 0.90987,
+      "affected_now_brier": 0.11326,
+      "affected_now_auc": 0.9752,
+      "new_3_brier": 0.03885,
+      "new_3_auc": 0.88291,
+      "new_6_brier": 0.06262,
+      "new_6_auc": 0.89362
+    }
+  ],
+  "cal01_wind_misspecification_test": {
+    "perturbation": {
+      "wind_from_deg_bias": 60.0,
+      "wind_speed_mps_bias": -2.5,
+      "weather_available_delay_steps": 12
+    },
+    "no_assimilation_wrong_wind": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.06378,
+        "logloss": 0.30372,
+        "roc_auc": 0.78811,
+        "pr_auc": 0.21134,
+        "ece": 0.02701
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.09053,
+        "logloss": 0.40832,
+        "roc_auc": 0.94217,
+        "pr_auc": 0.91453,
+        "ece": 0.05193
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.04223,
+        "logloss": 0.20333,
+        "roc_auc": 0.77981,
+        "pr_auc": 0.12449,
+        "ece": 0.01716
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.07405,
+        "logloss": 0.33611,
+        "roc_auc": 0.77675,
+        "pr_auc": 0.22113,
+        "ece": 0.03105
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.09737,
+        "logloss": 0.43797,
+        "roc_auc": 0.94002,
+        "pr_auc": 0.92307,
+        "ece": 0.06022
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.10752,
+        "logloss": 0.48842,
+        "roc_auc": 0.93212,
+        "pr_auc": 0.92309,
+        "ece": 0.06264
+      }
+    },
+    "blackout_pf_raw_wrong_wind": {
+      "p_burning_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.07419,
+        "brier": 0.06109,
+        "logloss": 0.3614,
+        "roc_auc": 0.77349,
+        "pr_auc": 0.27484,
+        "ece": 0.02587
+      },
+      "p_affected_now": {
+        "n_samples": 19450,
+        "pos_rate": 0.3563,
+        "brier": 0.1127,
+        "logloss": 0.63067,
+        "roc_auc": 0.93251,
+        "pr_auc": 0.91036,
+        "ece": 0.12623
+      },
+      "p_new_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.04612,
+        "brier": 0.04164,
+        "logloss": 0.24533,
+        "roc_auc": 0.75283,
+        "pr_auc": 0.14955,
+        "ece": 0.01455
+      },
+      "p_new_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.08704,
+        "brier": 0.07278,
+        "logloss": 0.40908,
+        "roc_auc": 0.74669,
+        "pr_auc": 0.26272,
+        "ece": 0.03089
+      },
+      "p_affected_3": {
+        "n_samples": 19450,
+        "pos_rate": 0.40242,
+        "brier": 0.12278,
+        "logloss": 0.69007,
+        "roc_auc": 0.92946,
+        "pr_auc": 0.91759,
+        "ece": 0.13859
+      },
+      "p_affected_6": {
+        "n_samples": 19450,
+        "pos_rate": 0.44334,
+        "brier": 0.13228,
+        "logloss": 0.73217,
+        "roc_auc": 0.92361,
+        "pr_auc": 0.91936,
+        "ece": 0.14329
+      }
+    }
+  },
+  "cal01_containment_comparison": [
+    {
+      "policy": "no_intervention",
+      "burned_ha": 3080,
+      "burning_end_ha": 275,
+      "suppressed_ha": 0,
+      "assets_burned": 1738.8,
+      "unit_count": 6,
+      "charges_used": 0,
+      "cells_extinguished": 0,
+      "cells_retarded": 0,
+      "total_distance_cells": 4.24,
+      "burning_violations": 0
+    },
+    {
+      "policy": "baseline",
+      "burned_ha": 0,
+      "burning_end_ha": 0,
+      "suppressed_ha": 18,
+      "assets_burned": 0.0,
+      "unit_count": 6,
+      "charges_used": 6,
+      "cells_extinguished": 6,
+      "cells_retarded": 12,
+      "total_distance_cells": 233.91,
+      "burning_violations": 0
+    },
+    {
+      "policy": "blackout_prob",
+      "burned_ha": 1958,
+      "burning_end_ha": 265,
+      "suppressed_ha": 195,
+      "assets_burned": 1110.24,
+      "unit_count": 6,
+      "charges_used": 43,
+      "cells_extinguished": 104,
+      "cells_retarded": 91,
+      "total_distance_cells": 790.6,
+      "burning_violations": 0
+    }
+  ],
+  "blind_runs": {
+    "policy": "processed_once_fixed_from_CAL01",
+    "submitted_variant": "no_assimilation",
+    "meta": {
+      "BLIND01": [
+        {
+          "scenario_id": "BLIND01",
+          "cutoff_step": 18,
+          "raw_thermal_avail": 5079,
+          "clean_thermal_used": 4542,
+          "raw_weather_avail": 357,
+          "ess": 87.03,
+          "ensemble_size": 100,
+          "replay_from_step": null,
+          "wind_speed_mps_at_cutoff": 7.7597,
+          "wind_dir_deg_at_cutoff": 261.953,
+          "expected_burning_ha": 69.8,
+          "expected_affected_ha": 130.6,
+          "expected_new_3_ha": 61.1,
+          "expected_new_6_ha": 134.8
+        },
+        {
+          "scenario_id": "BLIND01",
+          "cutoff_step": 30,
+          "raw_thermal_avail": 8143,
+          "clean_thermal_used": 7289,
+          "raw_weather_avail": 537,
+          "ess": 46.29,
+          "ensemble_size": 100,
+          "replay_from_step": 6,
+          "wind_speed_mps_at_cutoff": 9.6535,
+          "wind_dir_deg_at_cutoff": 59.391,
+          "expected_burning_ha": 129.7,
+          "expected_affected_ha": 350.1,
+          "expected_new_3_ha": 96.3,
+          "expected_new_6_ha": 205.5
+        },
+        {
+          "scenario_id": "BLIND01",
+          "cutoff_step": 42,
+          "raw_thermal_avail": 10897,
+          "clean_thermal_used": 9756,
+          "raw_weather_avail": 733,
+          "ess": 56.22,
+          "ensemble_size": 100,
+          "replay_from_step": 18,
+          "wind_speed_mps_at_cutoff": 9.0361,
+          "wind_dir_deg_at_cutoff": 65.332,
+          "expected_burning_ha": 145.4,
+          "expected_affected_ha": 527.6,
+          "expected_new_3_ha": 98.6,
+          "expected_new_6_ha": 208.4
+        },
+        {
+          "scenario_id": "BLIND01",
+          "cutoff_step": 54,
+          "raw_thermal_avail": 14140,
+          "clean_thermal_used": 12652,
+          "raw_weather_avail": 934,
+          "ess": 58.0,
+          "ensemble_size": 100,
+          "replay_from_step": 30,
+          "wind_speed_mps_at_cutoff": 8.5718,
+          "wind_dir_deg_at_cutoff": 330.903,
+          "expected_burning_ha": 41.1,
+          "expected_affected_ha": 194.7,
+          "expected_new_3_ha": 27.0,
+          "expected_new_6_ha": 55.7
+        },
+        {
+          "scenario_id": "BLIND01",
+          "cutoff_step": 66,
+          "raw_thermal_avail": 17455,
+          "clean_thermal_used": 15652,
+          "raw_weather_avail": 1172,
+          "ess": 100.0,
+          "ensemble_size": 100,
+          "replay_from_step": 42,
+          "wind_speed_mps_at_cutoff": 7.1773,
+          "wind_dir_deg_at_cutoff": 337.939,
+          "expected_burning_ha": 0.0,
+          "expected_affected_ha": 2.5,
+          "expected_new_3_ha": 0.0,
+          "expected_new_6_ha": 0.0
+        }
+      ],
+      "BLIND02": [
+        {
+          "scenario_id": "BLIND02",
+          "cutoff_step": 18,
+          "raw_thermal_avail": 5090,
+          "clean_thermal_used": 4554,
+          "raw_weather_avail": 348,
+          "ess": 89.3,
+          "ensemble_size": 100,
+          "replay_from_step": null,
+          "wind_speed_mps_at_cutoff": 7.471,
+          "wind_dir_deg_at_cutoff": 259.811,
+          "expected_burning_ha": 72.1,
+          "expected_affected_ha": 136.3,
+          "expected_new_3_ha": 61.9,
+          "expected_new_6_ha": 136.4
+        },
+        {
+          "scenario_id": "BLIND02",
+          "cutoff_step": 30,
+          "raw_thermal_avail": 8179,
+          "clean_thermal_used": 7294,
+          "raw_weather_avail": 540,
+          "ess": 58.94,
+          "ensemble_size": 100,
+          "replay_from_step": 6,
+          "wind_speed_mps_at_cutoff": 9.7745,
+          "wind_dir_deg_at_cutoff": 137.234,
+          "expected_burning_ha": 147.1,
+          "expected_affected_ha": 414.6,
+          "expected_new_3_ha": 104.2,
+          "expected_new_6_ha": 224.9
+        },
+        {
+          "scenario_id": "BLIND02",
+          "cutoff_step": 42,
+          "raw_thermal_avail": 10997,
+          "clean_thermal_used": 9813,
+          "raw_weather_avail": 725,
+          "ess": 84.42,
+          "ensemble_size": 100,
+          "replay_from_step": 18,
+          "wind_speed_mps_at_cutoff": 9.1044,
+          "wind_dir_deg_at_cutoff": 139.882,
+          "expected_burning_ha": 200.7,
+          "expected_affected_ha": 775.1,
+          "expected_new_3_ha": 134.7,
+          "expected_new_6_ha": 278.8
+        },
+        {
+          "scenario_id": "BLIND02",
+          "cutoff_step": 54,
+          "raw_thermal_avail": 14219,
+          "clean_thermal_used": 12688,
+          "raw_weather_avail": 936,
+          "ess": 58.81,
+          "ensemble_size": 100,
+          "replay_from_step": 30,
+          "wind_speed_mps_at_cutoff": 8.6523,
+          "wind_dir_deg_at_cutoff": 357.058,
+          "expected_burning_ha": 86.8,
+          "expected_affected_ha": 442.1,
+          "expected_new_3_ha": 59.9,
+          "expected_new_6_ha": 123.1
+        },
+        {
+          "scenario_id": "BLIND02",
+          "cutoff_step": 66,
+          "raw_thermal_avail": 17531,
+          "clean_thermal_used": 15695,
+          "raw_weather_avail": 1187,
+          "ess": 88.23,
+          "ensemble_size": 100,
+          "replay_from_step": 42,
+          "wind_speed_mps_at_cutoff": 7.5584,
+          "wind_dir_deg_at_cutoff": 350.887,
+          "expected_burning_ha": 2.6,
+          "expected_affected_ha": 21.2,
+          "expected_new_3_ha": 1.4,
+          "expected_new_6_ha": 2.8
+        }
+      ]
+    },
+    "submission_checks": {
+      "BLIND01": {
+        "path": "outputs/blackout_BLIND01_submission.csv",
+        "submitted_variant": "no_assimilation",
+        "scenario_id": "BLIND01",
+        "rows": 20480,
+        "expected_rows": 20480,
+        "unique_scenarios": [
+          "BLIND01"
+        ],
+        "unique_cutoffs": [
+          18,
+          30,
+          42,
+          54,
+          66
+        ],
+        "unique_cells": 4096,
+        "duplicate_key_pairs": 0,
+        "non_burnable_nonzero": 0,
+        "nan_count": 0,
+        "out_of_bounds_count": 0,
+        "consistency_violations": 0,
+        "passed_all_checks": 1
+      },
+      "BLIND02": {
+        "path": "outputs/blackout_BLIND02_submission.csv",
+        "submitted_variant": "no_assimilation",
+        "scenario_id": "BLIND02",
+        "rows": 20480,
+        "expected_rows": 20480,
+        "unique_scenarios": [
+          "BLIND02"
+        ],
+        "unique_cutoffs": [
+          18,
+          30,
+          42,
+          54,
+          66
+        ],
+        "unique_cells": 4096,
+        "duplicate_key_pairs": 0,
+        "non_burnable_nonzero": 0,
+        "nan_count": 0,
+        "out_of_bounds_count": 0,
+        "consistency_violations": 0,
+        "passed_all_checks": 1
+      }
+    }
+  },
+  "artifacts": {
+    "blind01_submission": "outputs/blackout_BLIND01_submission.csv",
+    "blind02_submission": "outputs/blackout_BLIND02_submission.csv",
+    "reliability_report": "outputs/blackout_reliability_report.json",
+    "reliability_log_csv": "outputs/blackout_reliability_log.csv",
+    "viz_cache": "outputs/blackout_viz_cache.npz",
+    "viz_meta": "outputs/blackout_viz_meta.json"
+  }
+}

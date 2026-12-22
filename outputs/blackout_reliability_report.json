@@ -1,0 +1,1062 @@
+{
+  "fitted_on": "CAL01",
+  "terrain_quality": {
+    "raw_rows": 4186,
+    "unique_cells": 4096,
+    "duplicates_removed": 90,
+    "elevation_ft_converted": 180,
+    "fuel_density_sentinel_imputed": 70,
+    "fuel_moisture_null_imputed": 130
+  },
+  "source_profiles_cal01": {
+    "DRONE_A": {
+      "source_id": "DRONE_A",
+      "n_cal_matched": 544,
+      "mean_non_burning": 0.2446,
+      "std_non_burning": 0.2139,
+      "mean_burning": 0.7641,
+      "std_burning": 0.2102,
+      "accuracy_at_0_5": 0.9136,
+      "fpr_at_0_5": 0.0863,
+      "fnr_at_0_5": 0.087,
+      "error_rate": 0.0864,
+      "bias": 0.204,
+      "dropout_rate": 0.0818,
+      "duplicate_rate": 0.0214,
+      "baseline_mean_value": 0.1913,
+      "baseline_quality_hint": 0.7892,
+      "baseline_rate_per_step": 69.278,
+      "reliability_weight": 0.8928
+    },
+    "DRONE_B": {
+      "source_id": "DRONE_B",
+      "n_cal_matched": 529,
+      "mean_non_burning": 0.2632,
+      "std_non_burning": 0.2292,
+      "mean_burning": 0.7834,
+      "std_burning": 0.2409,
+      "accuracy_at_0_5": 0.8601,
+      "fpr_at_0_5": 0.1417,
+      "fnr_at_0_5": 0.119,
+      "error_rate": 0.1399,
+      "bias": 0.2251,
+      "dropout_rate": 0.0802,
+      "duplicate_rate": 0.0228,
+      "baseline_mean_value": 0.1927,
+      "baseline_quality_hint": 0.8062,
+      "baseline_rate_per_step": 69.444,
+      "reliability_weight": 0.7778
+    },
+    "GROUND_A": {
+      "source_id": "GROUND_A",
+      "n_cal_matched": 379,
+      "mean_non_burning": 0.1981,
+      "std_non_burning": 0.2299,
+      "mean_burning": 0.7864,
+      "std_burning": 0.1416,
+      "accuracy_at_0_5": 0.9288,
+      "fpr_at_0_5": 0.0761,
+      "fnr_at_0_5": 0.0,
+      "error_rate": 0.0712,
+      "bias": 0.172,
+      "dropout_rate": 0.0861,
+      "duplicate_rate": 0.0231,
+      "baseline_mean_value": 0.1943,
+      "baseline_quality_hint": 0.7878,
+      "baseline_rate_per_step": 84.833,
+      "reliability_weight": 0.9241
+    },
+    "SAT_A": {
+      "source_id": "SAT_A",
+      "n_cal_matched": 825,
+      "mean_non_burning": 0.2354,
+      "std_non_burning": 0.2375,
+      "mean_burning": 0.738,
+      "std_burning": 0.2247,
+      "accuracy_at_0_5": 0.8885,
+      "fpr_at_0_5": 0.1131,
+      "fnr_at_0_5": 0.0893,
+      "error_rate": 0.1115,
+      "bias": 0.2016,
+      "dropout_rate": 0.0926,
+      "duplicate_rate": 0.024,
+      "baseline_mean_value": 0.2118,
+      "baseline_quality_hint": 0.7912,
+      "baseline_rate_per_step": 70.5,
+      "reliability_weight": 0.8353
+    }
+  },
+  "thermal_anomaly_summary": [
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "contradiction",
+      "count": 109
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint",
+      "count": 711
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;contradiction",
+      "count": 4
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window",
+      "count": 295
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window;contradiction",
+      "count": 3
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "stuck_value",
+      "count": 2
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window",
+      "count": 1660
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window;contradiction",
+      "count": 12
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 350
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "dropped",
+      "reason": "missing_value",
+      "count": 536
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "dropped",
+      "reason": "out_of_range",
+      "count": 310
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "dropped",
+      "reason": "sentinel_value_-999",
+      "count": 607
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "contradiction",
+      "count": 87
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "low_quality_hint",
+      "count": 692
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;contradiction",
+      "count": 6
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window",
+      "count": 369
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window;contradiction",
+      "count": 3
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window",
+      "count": 2046
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window;contradiction",
+      "count": 15
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 427
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "dropped",
+      "reason": "missing_value",
+      "count": 531
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "dropped",
+      "reason": "out_of_range",
+      "count": 298
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "dropped",
+      "reason": "sentinel_value_-999",
+      "count": 580
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "contradiction",
+      "count": 69
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint",
+      "count": 712
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;contradiction",
+      "count": 3
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window",
+      "count": 364
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "low_quality_hint;sudden_bias_window;contradiction",
+      "count": 1
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window",
+      "count": 2102
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "down_weighted",
+      "reason": "sudden_bias_window;contradiction",
+      "count": 11
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 405
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "dropped",
+      "reason": "missing_value",
+      "count": 569
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "dropped",
+      "reason": "out_of_range",
+      "count": 301
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "dropped",
+      "reason": "sentinel_value_-999",
+      "count": 593
+    }
+  ],
+  "thermal_flagged_windows": [
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "SAT_A",
+      "ev_bin": 66,
+      "packet_count": 38,
+      "expected_count": 64.0,
+      "mean_value": 0.2669,
+      "mean_quality": 0.7606,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "SAT_A",
+      "ev_bin": 36,
+      "packet_count": 253,
+      "expected_count": 383.8,
+      "mean_value": 0.2485,
+      "mean_quality": 0.8121,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "SAT_A",
+      "ev_bin": 30,
+      "packet_count": 113,
+      "expected_count": 383.8,
+      "mean_value": 0.2324,
+      "mean_quality": 0.7982,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "SAT_A",
+      "ev_bin": 24,
+      "packet_count": 121,
+      "expected_count": 383.8,
+      "mean_value": 0.2409,
+      "mean_quality": 0.7877,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "GROUND_A",
+      "ev_bin": 66,
+      "packet_count": 15,
+      "expected_count": 77.5,
+      "mean_value": 0.3158,
+      "mean_quality": 0.7059,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "GROUND_A",
+      "ev_bin": 54,
+      "packet_count": 437,
+      "expected_count": 465.2,
+      "mean_value": 0.2502,
+      "mean_quality": 0.7293,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "SAT_A",
+      "ev_bin": 66,
+      "packet_count": 38,
+      "expected_count": 64.0,
+      "mean_value": 0.3471,
+      "mean_quality": 0.7867,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "SAT_A",
+      "ev_bin": 36,
+      "packet_count": 267,
+      "expected_count": 383.8,
+      "mean_value": 0.2877,
+      "mean_quality": 0.8023,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "SAT_A",
+      "ev_bin": 30,
+      "packet_count": 107,
+      "expected_count": 383.8,
+      "mean_value": 0.2578,
+      "mean_quality": 0.7793,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "SAT_A",
+      "ev_bin": 24,
+      "packet_count": 120,
+      "expected_count": 383.8,
+      "mean_value": 0.2623,
+      "mean_quality": 0.7655,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "GROUND_A",
+      "ev_bin": 66,
+      "packet_count": 20,
+      "expected_count": 77.5,
+      "mean_value": 0.359,
+      "mean_quality": 0.8057,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "GROUND_A",
+      "ev_bin": 36,
+      "packet_count": 473,
+      "expected_count": 465.2,
+      "mean_value": 0.1583,
+      "mean_quality": 0.7011,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 66,
+      "packet_count": 31,
+      "expected_count": 63.9,
+      "mean_value": 0.2721,
+      "mean_quality": 0.7581,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 60,
+      "packet_count": 264,
+      "expected_count": 383.2,
+      "mean_value": 0.2797,
+      "mean_quality": 0.8021,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 54,
+      "packet_count": 202,
+      "expected_count": 383.2,
+      "mean_value": 0.2902,
+      "mean_quality": 0.8092,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 48,
+      "packet_count": 212,
+      "expected_count": 383.2,
+      "mean_value": 0.4283,
+      "mean_quality": 0.7729,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 42,
+      "packet_count": 211,
+      "expected_count": 383.2,
+      "mean_value": 0.4864,
+      "mean_quality": 0.6398,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 36,
+      "packet_count": 328,
+      "expected_count": 383.2,
+      "mean_value": 0.3984,
+      "mean_quality": 0.6546,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 30,
+      "packet_count": 372,
+      "expected_count": 383.2,
+      "mean_value": 0.3227,
+      "mean_quality": 0.6445,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_B",
+      "ev_bin": 24,
+      "packet_count": 373,
+      "expected_count": 383.2,
+      "mean_value": 0.334,
+      "mean_quality": 0.6476,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_A",
+      "ev_bin": 66,
+      "packet_count": 21,
+      "expected_count": 63.6,
+      "mean_value": 0.3034,
+      "mean_quality": 0.8008,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_A",
+      "ev_bin": 30,
+      "packet_count": 226,
+      "expected_count": 381.7,
+      "mean_value": 0.2367,
+      "mean_quality": 0.7794,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_A",
+      "ev_bin": 24,
+      "packet_count": 231,
+      "expected_count": 381.7,
+      "mean_value": 0.2121,
+      "mean_quality": 0.7695,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND01",
+      "source_id": "DRONE_A",
+      "ev_bin": 18,
+      "packet_count": 223,
+      "expected_count": 381.7,
+      "mean_value": 0.1766,
+      "mean_quality": 0.7752,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "SAT_A",
+      "ev_bin": 66,
+      "packet_count": 41,
+      "expected_count": 64.0,
+      "mean_value": 0.3743,
+      "mean_quality": 0.8235,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "SAT_A",
+      "ev_bin": 36,
+      "packet_count": 254,
+      "expected_count": 383.8,
+      "mean_value": 0.2594,
+      "mean_quality": 0.7963,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "SAT_A",
+      "ev_bin": 30,
+      "packet_count": 121,
+      "expected_count": 383.8,
+      "mean_value": 0.2483,
+      "mean_quality": 0.7894,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "SAT_A",
+      "ev_bin": 24,
+      "packet_count": 89,
+      "expected_count": 383.8,
+      "mean_value": 0.2835,
+      "mean_quality": 0.801,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "GROUND_A",
+      "ev_bin": 66,
+      "packet_count": 14,
+      "expected_count": 77.5,
+      "mean_value": 0.3459,
+      "mean_quality": 0.8138,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "GROUND_A",
+      "ev_bin": 54,
+      "packet_count": 456,
+      "expected_count": 465.2,
+      "mean_value": 0.2346,
+      "mean_quality": 0.7225,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "GROUND_A",
+      "ev_bin": 36,
+      "packet_count": 461,
+      "expected_count": 465.2,
+      "mean_value": 0.1504,
+      "mean_quality": 0.715,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 66,
+      "packet_count": 36,
+      "expected_count": 63.9,
+      "mean_value": 0.2187,
+      "mean_quality": 0.8015,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 60,
+      "packet_count": 245,
+      "expected_count": 383.2,
+      "mean_value": 0.3198,
+      "mean_quality": 0.7888,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 54,
+      "packet_count": 220,
+      "expected_count": 383.2,
+      "mean_value": 0.3395,
+      "mean_quality": 0.7547,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 48,
+      "packet_count": 232,
+      "expected_count": 383.2,
+      "mean_value": 0.3475,
+      "mean_quality": 0.7477,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 42,
+      "packet_count": 226,
+      "expected_count": 383.2,
+      "mean_value": 0.4666,
+      "mean_quality": 0.6306,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 36,
+      "packet_count": 334,
+      "expected_count": 383.2,
+      "mean_value": 0.3982,
+      "mean_quality": 0.6376,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 30,
+      "packet_count": 390,
+      "expected_count": 383.2,
+      "mean_value": 0.3562,
+      "mean_quality": 0.6647,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_B",
+      "ev_bin": 24,
+      "packet_count": 364,
+      "expected_count": 383.2,
+      "mean_value": 0.3481,
+      "mean_quality": 0.6588,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_A",
+      "ev_bin": 66,
+      "packet_count": 31,
+      "expected_count": 63.6,
+      "mean_value": 0.2513,
+      "mean_quality": 0.8371,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_A",
+      "ev_bin": 30,
+      "packet_count": 245,
+      "expected_count": 381.7,
+      "mean_value": 0.2419,
+      "mean_quality": 0.7766,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_A",
+      "ev_bin": 24,
+      "packet_count": 246,
+      "expected_count": 381.7,
+      "mean_value": 0.2089,
+      "mean_quality": 0.7756,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_A",
+      "ev_bin": 18,
+      "packet_count": 230,
+      "expected_count": 381.7,
+      "mean_value": 0.1853,
+      "mean_quality": 0.7749,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "GROUND_A",
+      "ev_bin": 36,
+      "packet_count": 471,
+      "expected_count": 465.2,
+      "mean_value": 0.1551,
+      "mean_quality": 0.7308,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 66,
+      "packet_count": 30,
+      "expected_count": 63.9,
+      "mean_value": 0.3048,
+      "mean_quality": 0.7826,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 60,
+      "packet_count": 252,
+      "expected_count": 383.2,
+      "mean_value": 0.3319,
+      "mean_quality": 0.7854,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 54,
+      "packet_count": 207,
+      "expected_count": 383.2,
+      "mean_value": 0.3339,
+      "mean_quality": 0.8054,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 48,
+      "packet_count": 209,
+      "expected_count": 383.2,
+      "mean_value": 0.3681,
+      "mean_quality": 0.742,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 42,
+      "packet_count": 221,
+      "expected_count": 383.2,
+      "mean_value": 0.4398,
+      "mean_quality": 0.6483,
+      "lost_coverage": 1,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 36,
+      "packet_count": 324,
+      "expected_count": 383.2,
+      "mean_value": 0.3982,
+      "mean_quality": 0.6314,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 30,
+      "packet_count": 375,
+      "expected_count": 383.2,
+      "mean_value": 0.3755,
+      "mean_quality": 0.6314,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "BLIND02",
+      "source_id": "DRONE_B",
+      "ev_bin": 24,
+      "packet_count": 379,
+      "expected_count": 383.2,
+      "mean_value": 0.3349,
+      "mean_quality": 0.6473,
+      "lost_coverage": 0,
+      "sudden_bias": 1,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_A",
+      "ev_bin": 66,
+      "packet_count": 34,
+      "expected_count": 63.6,
+      "mean_value": 0.2938,
+      "mean_quality": 0.7941,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_A",
+      "ev_bin": 30,
+      "packet_count": 243,
+      "expected_count": 381.7,
+      "mean_value": 0.2379,
+      "mean_quality": 0.7998,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_A",
+      "ev_bin": 24,
+      "packet_count": 216,
+      "expected_count": 381.7,
+      "mean_value": 0.2152,
+      "mean_quality": 0.7872,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    },
+    {
+      "scenario_id": "CAL01",
+      "source_id": "DRONE_A",
+      "ev_bin": 18,
+      "packet_count": 230,
+      "expected_count": 381.7,
+      "mean_value": 0.1984,
+      "mean_quality": 0.7607,
+      "lost_coverage": 1,
+      "sudden_bias": 0,
+      "cutoff_step": 66
+    }
+  ],
+  "weather_anomaly_summary": [
+    {
+      "scenario_id": "BLIND01",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 56
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "field_nulled",
+      "reason": "invalid_humidity_pct",
+      "count": 94
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "field_nulled",
+      "reason": "invalid_temp_c",
+      "count": 75
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "field_nulled",
+      "reason": "invalid_wind_from_deg",
+      "count": 114
+    },
+    {
+      "scenario_id": "BLIND01",
+      "action": "field_nulled",
+      "reason": "invalid_wind_speed",
+      "count": 110
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 60
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "field_nulled",
+      "reason": "invalid_humidity_pct",
+      "count": 125
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "field_nulled",
+      "reason": "invalid_temp_c",
+      "count": 79
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "field_nulled",
+      "reason": "invalid_wind_from_deg",
+      "count": 117
+    },
+    {
+      "scenario_id": "BLIND02",
+      "action": "field_nulled",
+      "reason": "invalid_wind_speed",
+      "count": 112
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "dropped",
+      "reason": "duplicate_packet_id",
+      "count": 55
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "field_nulled",
+      "reason": "invalid_humidity_pct",
+      "count": 96
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "field_nulled",
+      "reason": "invalid_temp_c",
+      "count": 94
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "field_nulled",
+      "reason": "invalid_wind_from_deg",
+      "count": 112
+    },
+    {
+      "scenario_id": "CAL01",
+      "action": "field_nulled",
+      "reason": "invalid_wind_speed",
+      "count": 129
+    }
+  ],
+  "total_logged_thermal_events": 14783
+}
